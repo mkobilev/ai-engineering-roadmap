@@ -15,6 +15,7 @@
 
 - Выбор занятия
 - Полный запрос
+- Навигация по практикуму
 
 ## [library](openspec/specs/library/spec.md)
 
@@ -44,6 +45,10 @@
 - Согласованная сборка
 
 ## История изменений
+
+### [2026-12-31-redesign-course](openspec/changes/archive/2026-12-31-redesign-course/proposal.md)
+
+Практикум показывает роли, длительность и прогресс в компактных карточках. Навигация выделяет текущий раздел, а с главной можно перейти к выбору маршрута или инструкции для первого занятия.
 
 ### [2026-12-31-add-feature-catalog](openspec/changes/archive/2026-12-31-add-feature-catalog/proposal.md)
 

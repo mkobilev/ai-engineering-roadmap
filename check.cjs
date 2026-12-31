@@ -7,7 +7,7 @@ const nodes = new Map();
 function node(k) {
  if(!nodes.has(k)) nodes.set(k,{innerHTML:'',value:'',className:'',querySelector:node,
    querySelectorAll:q=>q==='.option'?[node(0),node(1),node(2)]:[node('input'),node('select')],
-   addEventListener(){}});
+   addEventListener(){},setAttribute(k,v){this[k]=v},removeAttribute(k){delete this[k]},focus(){},scrollIntoView(){}});
  return nodes.get(k);
 }
 const ctx = {window:{},document:{querySelector:node,getElementById:node},
@@ -32,6 +32,9 @@ for (const [id,r] of Object.entries(run('roles'))){
  }
  assert.equal(run("count('"+id+"')"),r.steps.length);
 }
+ctx.location.hash='#routes'; run('draw()');
+assert.equal(node('nav-paths')['aria-current'],'page');
+assert.equal(node('main').innerHTML.match(/Пройдено /g).length,6);
 assert.equal(starts.size,6);
 assert.equal(JSON.parse(saved).length,20);
 node('#restart').onclick();
