@@ -10,7 +10,7 @@ context: |
 skillsScope: project
 rules:
   proposal:
-    - В What Changes напиши краткое самостоятельное описание фичи для FEATURES.md и PR.
+    - В What Changes напиши краткое самостоятельное описание фичи для CHANGELOG.md и PR.
   specs:
     - Добавь проверяемые сценарии WHEN и THEN, включая применимые ошибки и границы.
   design:
@@ -20,4 +20,4 @@ rules:
 operations:
   archive:
     guidance:
-      - Проверь Purpose в основных спеках, выполни npm run features и npm test после архивации.
+      - Проверь Purpose в основных спеках, обнови FEATURES.md и CHANGELOG.md через npm run features, выполни npm test.

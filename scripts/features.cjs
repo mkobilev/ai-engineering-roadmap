@@ -26,20 +26,29 @@ for (const file of specs) {
   }
 }
 
-lines.push('', '## История изменений');
+lines.push('', '[История изменений](CHANGELOG.md)');
+const history = ['# Журнал изменений', '',
+  'Записи сгруппированы по дате архивации в OpenSpec. Дата публикации сайта может отличаться.',
+  '', '[Возможности проекта](FEATURES.md) · [План работ](ROADMAP.md)'];
+let lastDate;
 for (const dir of Array.from(fs.globSync('openspec/changes/archive/*')).sort().reverse()) {
   if (!fs.statSync(dir).isDirectory()) continue;
   const path = dir.replaceAll('\\', '/') + '/proposal.md';
-  lines.push('', '### [' + dir.split(/[\\/]/).pop() + '](' + path + ')', '',
+  const name = dir.split(/[\\/]/).pop();
+  assert(/^\d{4}-\d{2}-\d{2}-.+/.test(name), 'Проверьте дату архива ' + name);
+  const date = name.slice(0, 10);
+  if (date !== lastDate) history.push('', '## ' + date);
+  lastDate = date;
+  history.push('', '### [' + name.slice(11) + '](' + path + ')', '',
     section(path, read(path), 'What Changes'));
 }
 
-const output = lines.join('\n') + '\n';
-if (process.argv.includes('--check')) {
-  if (read('FEATURES.md') !== output) {
-    console.error('FEATURES.md устарел. Выполните npm run features');
+for (const [file, contents] of [['FEATURES.md', lines], ['CHANGELOG.md', history]]) {
+  const output = contents.join('\n') + '\n';
+  if (!process.argv.includes('--check')) {
+    fs.writeFileSync(file, output);
+  } else if (!fs.existsSync(file) || read(file) !== output) {
+    console.error(file + ' отсутствует или устарел. Выполните npm run features');
     process.exitCode = 1;
   }
-} else {
-  fs.writeFileSync('FEATURES.md', output);
 }

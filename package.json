@@ -6,6 +6,8 @@
   "scripts": {
     "spec": "openspec",
     "features": "node scripts/features.cjs",
-    "test": "node check.cjs && openspec validate --all --strict && node scripts/features.cjs --check"
+    "changelog": "node scripts/features.cjs",
+    "commits": "node scripts/commits.cjs",
+    "test": "node check.cjs && node scripts/commits.test.cjs && openspec validate --all --strict && node scripts/features.cjs --check"
   }
 }
