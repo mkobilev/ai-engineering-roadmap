@@ -1,0 +1,23 @@
+schema: spec-driven
+
+context: |
+  Language: Russian
+  All artifacts must be written in Russian.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+  Project: статический русскоязычный курс. Читай AGENTS.md и ARCHITECTURE.md.
+  Сохраняй ключи занятий и учебные дефекты из REVIEW.md.
+
+skillsScope: project
+rules:
+  proposal:
+    - В What Changes напиши краткое самостоятельное описание фичи для FEATURES.md и PR.
+  specs:
+    - Добавь проверяемые сценарии WHEN и THEN, включая применимые ошибки и границы.
+  design:
+    - Опиши совместимость ссылок, прогресса и генерируемых материалов, если они затронуты.
+  tasks:
+    - Укажи проверки для сценариев и обновление документации.
+operations:
+  archive:
+    guidance:
+      - Проверь Purpose в основных спеках, выполни npm run features и npm test после архивации.

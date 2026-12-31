@@ -39,3 +39,7 @@ git diff --exit-code -- README.md docs tracks index.html lab/search_lab.py
 ~~~
 
 GitHub Pages публикует корень main. В docs лежит тот же сайт. [Как добавить материал](CONTRIBUTING.md)
+
+## Разработка
+
+[Инструкции для агентов](AGENTS.md) · [Процесс OpenSpec](DEVELOPMENT.md) · [Каталог возможностей](FEATURES.md) · [Архитектура](ARCHITECTURE.md)

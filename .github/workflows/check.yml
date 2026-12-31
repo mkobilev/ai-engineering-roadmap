@@ -1,0 +1,25 @@
+name: Проверка курса и спецификаций
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      OPENSPEC_TELEMETRY: '0'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts
+      - run: python build.py
+      - run: python -m unittest discover -s lab -v
+      - run: npm test
+      - name: Проверить сгенерированные файлы
+        run: |
+          git diff --exit-code -- README.md docs tracks index.html lab/search_lab.py
+          test -z "$(git ls-files --others --exclude-standard -- tracks)"

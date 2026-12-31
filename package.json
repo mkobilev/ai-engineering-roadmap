@@ -1,0 +1,11 @@
+{
+  "devDependencies": {
+    "@fission-ai/openspec": "2.5.0"
+  },
+  "private": true,
+  "scripts": {
+    "spec": "openspec",
+    "features": "node scripts/features.cjs",
+    "test": "node check.cjs && openspec validate --all --strict && node scripts/features.cjs --check"
+  }
+}
