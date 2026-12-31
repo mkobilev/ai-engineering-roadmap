@@ -1,0 +1,58 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-агенты в работе · Инженерный практикум</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#182a2a;font:16px/1.53 Arial,sans-serif}
+header,main,footer{width:min(1120px,92%);margin:auto}header,nav,.row,summary{display:flex;align-items:center;gap:14px}header,.row{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #cdd6cd;flex-wrap:wrap}
+a{color:#006858;text-underline-offset:4px}header a,nav a,.roles a{text-decoration:none}nav{flex-wrap:wrap}nav a{font-size:15px}header b{font-size:19px;letter-spacing:-.7px}b i{background:#12483e;color:#cefc72;padding:7px;border-radius:8px;font: bold 16px monospace;margin-right:8px}
+.hero{padding:42px 0 32px;position:relative}h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.055em;line-height:1.04;margin:15px 0}p{margin:10px 0 18px}.hero p{max-width:640px;color:#516460;font-size:18px}
+small,.tag{font: bold 12px/1.5 monospace;letter-spacing:.06em;text-transform:uppercase;color:#44695f}.grid{display:grid;grid-template-columns:265px 1fr;gap:40px}.roles a{display:block;color:#26433c;padding:12px 15px;border-radius:9px;margin:3px 0}.roles a.active,.btn{background:#143f37;color:white}.roles a.active:after{content:'→';float:right;color:#cfff6d}
+.roles a:hover:not(.active),button:hover:not(.btn){background:#e1eadf}h2{font-size:26px;letter-spacing:-.035em;margin:0}section,aside{min-width:0}
+progress{width:100%;height:8px;display:block;margin:10px 0 22px;accent-color:#05856c}details,.box{background:white;border:1px solid #dae1d9;border-radius:15px;margin-bottom:12px}summary{cursor:pointer;list-style:none;padding:19px;font-weight:bold;font-size:18px;line-height:1.25}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:22px}details[open]>summary:after{content:'−'}summary small{margin-left:auto;white-space:nowrap}em{font: bold 14px monospace;padding:10px;background:#edf2eb;border-radius:50%;font-style:normal}details[open] em,.done em{background:#cefa83}
+.inner{padding:0 24px 23px}.box{padding:21px}blockquote,pre{background:#edf4ef;margin:12px 0 19px;padding:17px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}pre{font:14px/1.6 monospace}button,input{font:inherit;border:1px solid #bfd0c5;border-radius:9px;background:white;padding:9px 14px;color:#18453c}button{cursor:pointer;font-size:14px}input{width:100%;margin-bottom:20px}.link{display:block;margin:10px 0}.link small{display:block}.btn{margin-top:16px}.row{flex-wrap:wrap}footer{margin-top:42px;border-top:1px solid #cdd6cd;padding:20px 0 44px;color:#516460;font-size:14px}svg{position:absolute;right:3%;top:24px;width:220px}
+@media(max-width:930px){svg{display:none}.grid{grid-template-columns:1fr;gap:22px}.roles{display:flex;flex-wrap:wrap;gap:6px}.roles a{font-size:14px;padding:7px 9px;margin:0;border:1px solid #d6dfd6}.roles a.active:after{display:none}.hero{padding:25px 0 10px}.hero p{font-size:16px}summary{font-size:16px;padding:13px;gap:8px}.inner{padding:0 15px 16px}summary small{font-size:10px}h2{font-size:22px}nav{gap:12px}}
+</style>
+<header><a href="#dev"><b><i>&gt;_</i> AI Roadmap</b></a><nav><a href="#dev">Маршруты</a><a href="#lab">Практикум</a><a href="#library">Материалы</a></nav></header>
+<main id="app"></main><footer id="note">Прогресс хранится только в этом браузере. Время указано для практики без просмотра видео.</footer>
+<script>
+const {roles,lessons,sources,lab,code,tests}=/*DATA*/;
+const app=document.querySelector('main'), nameKey='ai-roadmap-v1';
+let done=new Set();
+function warn(){document.querySelector('footer').textContent='Хранилище недоступно. Отметки сохраняются до закрытия страницы.'}
+try{done=new Set(JSON.parse(localStorage.getItem(nameKey)||'[]'))}catch{warn()}
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const link=([kind,title,url])=>`<a class="link" target="_blank" rel="noopener noreferrer" href="${url}"><small>${kind}</small>${title} ↗</a>`;
+function draw(){
+let [role,step]=location.hash.slice(1).split('/');
+if(role==='library'){
+app.innerHTML='<div class="hero"><small>Библиотека / RU</small><h1>Материалы</h1></div><input type="search" aria-label="Поиск" placeholder="Поиск по теме, автору или формату"><section></section>';
+let input=app.querySelector('input');
+input.oninput=()=>app.querySelector('section').innerHTML=Object.values(sources).filter(x=>x.join(' ').toLowerCase().includes(input.value.toLowerCase())).map(x=>'<div class="box">'+link(x)+'</div>').join('')||'Совпадений нет';
+input.oninput();return}
+if(role==='lab'){
+app.innerHTML='<div class="hero"><small>Учебный проект / Python</small><h1>Экспорт событий</h1><p>Создайте папку lab и сохраните в ней два файла ниже. Для работы без Python используйте журнал.</p></div>'+
+[["export.py",code],["test_export.py",tests]].map(([f,c])=>`<details><summary>${f}</summary><div class="inner"><button class="copy">Копировать код</button><pre>${esc(c)}</pre></div></details>`).join('')+
+'<div class="box">'+lab.split('\n').slice(1).map(l=>l.startsWith('<')?l:l.startsWith('## ')?'<h2>'+esc(l.slice(3))+'</h2>':l.startsWith('~~~')?'':l?'<p>'+esc(l)+'</p>':'').join('')+'</div>';return}
+if(!Object.hasOwn(roles,role))role='dev';
+const list=lessons.filter(x=>['base',role].includes(x.role));
+let next=list.find(x=>x.key===step)||list.find(x=>!done.has(x.key));
+let count=list.filter(x=>done.has(x.key)).length;
+app.innerHTML=`<div class="hero"><small>Инженерный практикум &nbsp; / &nbsp; 06 ролей</small><h1>ИИ-агенты в работе</h1><p>Выберите роль и пройдите пять шагов на одном примере. Начните с <a href="#lab">учебного проекта</a> и сверяйте ответы агента с результатами проверок.</p>
+<svg viewBox="0 0 220 165" aria-hidden="true"><g fill="none" stroke="#16483e" stroke-width="3"><path d="M25 35H160a25 25 0 0 1 0 50H60a25 25 0 0 0 0 50H192"/><circle fill="#ccfa73" cx="25" cy="35" r="13"/><circle fill="white" cx="110" cy="85" r="12"/><rect x="174" y="117" width="36" height="36" rx="8" fill="#16483e"/><path stroke="#ccfa73" d="M182 135l7 7 13-15"/></g></svg></div>
+<div class="grid"><aside><div class="roles">${Object.entries(roles).map(([id,title])=>`<a href="#${id}" class="${role===id?'active':''}">${title}</a>`).join('')}</div></aside>
+<section><div class="row"><h2>${roles[role]}</h2><small>${count} / 5 · ${list.reduce((a,x)=>a+x.time,0)} мин</small></div><progress aria-label="Пройдено" max="5" value="${count}"></progress>
+${count===5?'<p>Маршрут пройден. Сравните результат с другим участником и обменяйтесь примерами ошибок.</p>':''}
+${list.map((x,i)=>`<details id="u-${x.key}" ${x===next?'open':''} class="${done.has(x.key)?'done':''}"><summary><em>${done.has(x.key)?'✓':'0'+(i+1)}</em>${x.title}<small>${x.time} мин</small></summary><div class="inner"><small>${i<2?'Общая основа':'Практика по роли'}</small><p>${esc(x.theory)}</p><div class="row"><small>Задание агенту</small><button class="copy">Копировать</button></div><blockquote>${esc(x.prompt)}</blockquote><small>Самопроверка</small><p>${esc(x.check)}</p>${x.refs.map(r=>link(sources[r])).join('')}<div class="row"><button class="btn" data-key="${x.key}">${done.has(x.key)?'Снять отметку':'Отметить пройденным'}</button><a href="#${role}/${x.key}">Ссылка на шаг</a></div></div></details>`).join('')}</section></div>`;
+if(step&&next)document.getElementById('u-'+next.key).scrollIntoView()
+}
+app.onclick=async e=>{
+let b=e.target;if(b.classList.contains('copy')){
+let el=b.closest('.inner').querySelector('blockquote,pre');
+try{await navigator.clipboard.writeText(el.textContent);b.textContent='Скопировано'}catch{getSelection().selectAllChildren(el);b.textContent='Текст выделен'} }
+let k=b.dataset.key;if(!k)return;
+done.has(k)?done.delete(k):done.add(k);
+try{localStorage.setItem(nameKey,JSON.stringify([...done]))}catch{warn()}
+if(location.hash.includes('/'))history.replaceState(null,'',location.hash.split('/')[0]);
+draw();(app.querySelector('details[open]')||app.querySelector('section')).scrollIntoView({block:'start'})
+};
+window.onhashchange=()=>{scrollTo(0,0);draw()};draw();
+</script></html>

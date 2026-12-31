@@ -1,0 +1,18 @@
+intro|Видео · ITS, с 13:00|Инструменты, MCP и демо OpenCode с локальной моделью|https://www.youtube.com/watch?v=BH0lUGVtYpA&t=780s
+plan|Справочник · OpenCode|Режимы Plan и Build, настройка субагентов|https://opencode.ai/docs/ru/agents/
+rules|Справочник · OpenCode|Как задавать правила проекта в AGENTS.md|https://opencode.ai/docs/ru/rules/
+best|Справочник · Anthropic|Как поставить задачу и дать агенту способ проверить ответ|https://code.claude.com/docs/ru/best-practices
+fin|Доклад · Фёдор Догов|Контекст и ограничения Claude Code в финтехе|https://www.youtube.com/watch?v=XTghPrp6MfY
+spec|Подкаст · Podlodka, с 1:06:04|Что включать в спецификацию|https://www.youtube.com/watch?v=JU13uM2b7WM&t=3964s
+eff|Подкаст · Podlodka, с 31:40|Как оценивать пользу разработки по спецификациям|https://www.youtube.com/watch?v=JU13uM2b7WM&t=1900s
+work|Воркшоп · GitHub|От уточняющих вопросов до плана реализации|https://github.com/Nikolay-Tyulkin/ai_development_workshop_e2e/blob/master/Course/02-specification-and-planning/README.md
+qa|Видео · Юджиниус|Два агента для тест-кейсов и автоматизации|https://www.youtube.com/watch?v=UceuwMb4oXs
+ui|Видео · Юджиниус, с 04:23|Запуск сценария через Playwright MCP|https://www.youtube.com/watch?v=cuGlmlyViYk&t=263s
+sqa|Конференция · SQA Days 35|Агдас Галямов о тестировании при пробелах в документации|https://www.youtube.com/watch?v=-t3KX5h1NYA
+cases|Конференция · SQA Days 34|Как команда автоматизировала подготовку тест-кейсов|https://www.youtube.com/watch?v=5dqnHeZ2SVo
+design|Практикум · Amiga|Тест-дизайн по требованиям|https://amiga.ru/learn/codex-qa/test-design
+e2e|Практикум · Amiga|Как заметить, что агент скрыл дефект в E2E|https://amiga.ru/learn/codex-qa/e2e-playwright
+api|Практикум · Amiga|Контракты и негативные проверки API|https://amiga.ru/learn/codex-qa/api-tests
+flaky|Практикум · Amiga|Как разбирать нестабильные тесты|https://amiga.ru/learn/codex-qa/flaky
+movie|Пример кода · Хабр|Поиск фильма через Playwright MCP|https://habr.com/ru/companies/otus/articles/925916/
+mcp|Обзор · АльфаСтрахование|Связки браузера, документации и GitLab через MCP|https://habr.com/ru/companies/alfastrah/articles/1058170/
