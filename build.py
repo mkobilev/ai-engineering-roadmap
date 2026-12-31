@@ -1,5 +1,6 @@
 """Generate Markdown tracks and the two self-contained Pages entry points."""
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from course import roles
@@ -11,12 +12,46 @@ def read(path):
 def write(path, text):
     (root/path).write_text(text, encoding="utf-8")
 
+def seconds(stamp):
+    if not re.fullmatch(r'(?:\d+:)?[0-5]\d:[0-5]\d', stamp):
+        raise ValueError(f'Некорректное время: {stamp}')
+    total = 0
+    for part in stamp.split(':'):
+        total = total * 60 + int(part)
+    return total
+
+videos = json.loads(read('videos.json'))
+for vid, info in videos.items():
+    duration = seconds(info['duration'])
+    if duration <= 0 or not all(info[field].strip() for field in ('skill','description','practice','level')):
+        raise ValueError(f'Неполная карточка: {vid}')
+    last = -1
+    for stamp, title in info['chapters']:
+        start = seconds(stamp)
+        if not title.strip() or not last < start < duration:
+            raise ValueError(f'Проверьте главу {vid} {stamp}')
+        last = start
+
 sources = {}
 for row in read('resources.txt').splitlines():
     key, label, title, url = row.split('|')
-    assert key not in sources and url.startswith('https://')
-    video = parse_qs(urlparse(url).query).get('v',[''])[0]
+    parsed = urlparse(url)
+    if key in sources or parsed.scheme != 'https' or not parsed.hostname:
+        raise ValueError(f'Проверьте ресурс {key}')
+    video = ''
+    if 'youtube' in parsed.hostname or parsed.hostname == 'youtu.be' or 'v' in parse_qs(parsed.query, keep_blank_values=True):
+        match = re.fullmatch(r'https://www\.youtube\.com/watch\?v=([\w-]{11})(?:&t=(\d+)s)?', url, re.ASCII)
+        if not match or match[1] not in videos:
+            raise ValueError(f'Проверьте ссылку и карточку {key}')
+        video = match[1]
+        if match[2] and int(match[2]) not in [seconds(t) for t,_ in videos[video]['chapters']]:
+            raise ValueError(f'Таймкод отсутствует в главах: {key}')
     sources[key] = dict(label=label, title=title, url=url, video=video)
+
+for vid, info in videos.items():
+    info['roles'] = [slug for slug,r in roles.items() if any(sources[k]['video']==vid for k in r['refs'])]
+    if not info['roles']:
+        raise ValueError(f'Нет маршрута для видео {vid}')
 
 files = {p:read('lab/'+p) for p in ['export.py','test_export.py']}
 files['search_lab.py'] = 'catalog = ' + roles['aqa']['data'].split('\ncatalog = ',1)[1] + '\n'
@@ -48,8 +83,11 @@ for slug, r in roles.items():
     for ref in r['refs']:
         x=sources[ref]
         text+=f"- [{x['title']}]({x['url']}) · {x['label']}\n"
+        if x['video']:
+            v = videos[x['video']]
+            text+=f"  - {v['duration']} · {v['level']} уровень · {v['skill']}\n  - Практика. {v['practice']}\n"
     write('tracks/'+slug+'.md',text)
-data=dict(roles=roles,files=files,sources=sources)
+data=dict(roles=roles,files=files,sources=sources,videos=videos)
 page=read('template.html').replace('/*DATA*/',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'))
 for dest in ('docs/index.html','index.html'):
     write(dest,page)

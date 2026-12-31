@@ -1,4 +1,4 @@
-intro|Видео · ITS, с 13:00|Инструменты, MCP и демо OpenCode с локальной моделью|https://www.youtube.com/watch?v=BH0lUGVtYpA&t=780s
+intro|Видео · ITS, с 13:00|Инструменты агента, MCP и Skills|https://www.youtube.com/watch?v=BH0lUGVtYpA&t=780s
 plan|Справочник · OpenCode|Режимы Plan и Build, настройка субагентов|https://opencode.ai/docs/ru/agents/
 rules|Справочник · OpenCode|Как задавать правила проекта в AGENTS.md|https://opencode.ai/docs/ru/rules/
 best|Справочник · Anthropic|Как поставить задачу и дать агенту способ проверить ответ|https://code.claude.com/docs/ru/best-practices
@@ -16,3 +16,15 @@ api|Практикум · Amiga|Контракты и негативные пр�
 flaky|Практикум · Amiga|Как разбирать нестабильные тесты|https://amiga.ru/learn/codex-qa/flaky
 movie|Пример кода · Хабр|Поиск фильма через Playwright MCP|https://habr.com/ru/companies/otus/articles/925916/
 mcp|Обзор · АльфаСтрахование|Связки браузера, документации и GitLab через MCP|https://habr.com/ru/companies/alfastrah/articles/1058170/
+testplan|Видео · Oleh Pendrak, с 15:25|От тест-плана до тест-кейсов с ИИ|https://www.youtube.com/watch?v=FA_kfPufCiU&t=925s
+aiqa|Практикум · Сергей Лебедев|Нейросети в QA от требований до баг-репортов|https://www.youtube.com/watch?v=Pt_tvSZKkS8
+compare|Митап · Марьяна Яцевич, SoftTeco, с 08:30|Сравнение ИИ-инструментов на одной задаче|https://www.youtube.com/watch?v=Z7byTUqgnOI&t=510s
+context|Доклад · Heisenbug|Как сохранить контекст при росте базы автотестов|https://www.youtube.com/watch?v=NKtn_NHsQ7I
+fixtures|Доклад · Артём Симешин, Heisenbug|Генерация тестовых данных с ИИ|https://www.youtube.com/watch?v=77QuS5XcKPk
+agents|Видео · Рокки|Playwright Agents для написания автотестов|https://www.youtube.com/watch?v=QvWL39ni9V4
+tdd|Практикум · Валентин Исипчук, Хекслет, с 24:48|Как проверять код и тесты ИИ-агента|https://www.youtube.com/watch?v=Lf1rYI3M5Is&t=1488s
+adoption|Доклад · Hard&Soft Skills, с 04:55|Репозиторий и метрики внедрения ИИ-ассистента|https://www.youtube.com/watch?v=wbJZ_NsotKE&t=295s
+requirements|Практикум · IT Garden, с 09:04|От требований к спецификации API с ИИ|https://www.youtube.com/watch?v=jcpFupqqmzw&t=544s
+sre|Митап · Александр Фишер, Яндекс|Как ИИ помогает разбирать инциденты в Яндексе|https://www.youtube.com/watch?v=2V9h3FYBS_Y
+finedog|Митап · Иван Юрченко, Т-Банк|Как оценить качество SRE-ассистента|https://www.youtube.com/watch?v=tPQemEQbjSA
+metrics|Видео · Aleksei Litvinau|Что метрики разработки говорят о пользе ИИ|https://www.youtube.com/watch?v=Suq89BeC9A8

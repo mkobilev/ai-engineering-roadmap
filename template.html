@@ -42,7 +42,7 @@ body{overflow-x:clip}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .card,.box,.media,aside{background:white;border:1px solid var(--line);border-radius:16px;min-width:0}
 .card{padding:24px;display:flex;flex-direction:column;position:relative;gap:17px}
-.card,.media,.primary,.github,button,.go,.cover img{transition:transform .2s,box-shadow .2s,border-color .2s,background .2s,color .2s}
+.card,.media,.primary,.github,button,.go,.media>a{text-decoration:none}.cover span{font-size:20px;font-weight:600;letter-spacing:-.4px;text-align:center;padding:0 12px}.cover img{transition:transform .2s,box-shadow .2s,border-color .2s,background .2s,color .2s}
 .card:hover,.media:hover{border-color:#9bb5ff;box-shadow:0 9px 26px #18396510;transform:translateY(-2px)}
 .card h3{font-size:clamp(19px,1.55vw,22px);font-weight:620;letter-spacing:-.025em;max-width:305px;text-wrap:pretty}
 .card .row{margin-top:auto;padding-top:6px}
@@ -57,12 +57,30 @@ section{margin-top:52px;scroll-margin-top:24px}
 section>.row{margin-bottom:24px}
 .total{color:var(--gray);font-size:15px}
 .media{overflow:hidden;display:block}
-.cover{background:#20334f;color:white;aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
+.cover{background:radial-gradient(#ffffff25 1px,transparent 1px) 0 0/14px 14px,linear-gradient(125deg,#152749,#234cab);color:white;aspect-ratio:16/9;position:relative;display:grid;place-items:center;overflow:hidden}
 .media:hover img{transform:scale(1.03)}
-.cover img{position:absolute;height:100%;width:100%;object-fit:cover}
+.media>a{text-decoration:none}.cover span{font-size:20px;font-weight:600;letter-spacing:-.4px;text-align:center;padding:0 12px}.cover img{position:absolute;height:100%;width:100%;object-fit:cover}
 .cover i{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:13px;background:#111b;color:white;padding:5px 11px;border-radius:7px}
-.caption{padding:19px}
-.caption a{display:block;margin-top:8px;font-weight:600;text-decoration:none;color:var(--ink);line-height:1.4}.caption small{display:block}
+.media{display:flex;flex-direction:column}
+.caption{padding:20px;overflow-wrap:anywhere}
+.caption a{display:block;text-decoration:none;line-height:1.4}
+.caption h3 a{color:inherit;margin:7px 0}
+.caption small{display:block}
+.caption .topic{color:#3152a7}
+.caption p,.fragment,.caption details{font-size:15px}
+.caption p{color:#43516b}
+.fragment,.caption details,.caption summary{margin-top:12px}
+.caption summary{margin-bottom:10px}
+.chapters{margin-top:12px}
+.chapters a{display:flex;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}
+.chapters time{font-variant-numeric:tabular-nums;flex:none}
+.caption a:hover{text-decoration:underline}
+.watch{font-size:14px;font-weight:600;margin:auto 20px 20px}
+.watch[aria-pressed=true]{color:var(--green);background:#edf9f5;border-color:#bcdfd2}
+.filters input{flex:1 1 220px}
+.summary{font-size:14px;color:var(--gray);margin-bottom:20px}
+.summary button{border:0;color:var(--blue);padding:6px 0}
+@media(max-width:760px){.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters input,.filters select:first-of-type{grid-column:1/-1}.filters select{padding:8px;font-size:14px}}
 button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cbd4df;border-radius:10px;padding:10px 14px;min-width:0}
 button,select,summary{cursor:pointer}
 button:hover{border-color:var(--blue);color:var(--blue)}
@@ -143,7 +161,7 @@ button:active,.primary:active{transform:translateY(1px)}
 <a id="nav-paths" href="#routes">Маршруты</a><a id="nav-library" href="#library">Видео и статьи</a><a id="nav-start" href="#start">Как начать</a><a class="github" href="https://github.com/mkobilev/ai-engineering-roadmap"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.82-.26.82-.58v-2.23c-3.34.72-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.1-.75.08-.73.08-.73 1.21.09 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.3c0 .32.22.69.83.57A12 12 0 0 0 12 .5Z"/></svg>GitHub ↗</a></nav></header>
 <main id="app"></main><footer id="footer">Прогресс сохраняется в этом браузере. Время указано для практики, без просмотра видео.</footer>
 <script>
-const {roles,sources,files}=/*DATA*/;
+const {roles,sources,files,videos}=/*DATA*/;
 const app=document.querySelector('main');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const palette={
@@ -165,16 +183,48 @@ try{done=new Set(JSON.parse(localStorage.getItem(storeKey)||'[]'))}catch{warn()}
 const count=id=>roles[id].steps.filter(s=>done.has(id+'/'+s.key)).length;
 const target=id=>id+'/'+(roles[id].steps.find(s=>!done.has(id+'/'+s.key))||roles[id].steps[0]).key;
 const ext='target="_blank" rel="noopener noreferrer"';
-function resourceCards(refs,limit=99){
- const groups=new Map();
- for(const x of refs)if(x.video){
-  if(!groups.has(x.video))groups.set(x.video,[]);
-  groups.get(x.video).push(x)
- }
- return [...groups.values()].slice(0,limit).map(items=>{
-  const x=items[0],time=x.label.match(/с ([\d:]+)/);
-  return `<article class="media"><a href="${esc(x.url)}" ${ext} aria-label="${esc(x.title)}"><div class="cover">YouTube<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://i.ytimg.com/vi/${x.video}/mqdefault.jpg"><i>▶ ${time?'с '+time[1]:'YouTube'}</i></div></a>
-  <div class="caption"><small>${esc(x.label.split(', с ')[0])}</small>${items.map(v=>`<a href="${esc(v.url)}" ${ext}>${items.length>1?v.label.split('с ').at(-1)+' · ':''}${esc(v.title)}</a>`).join('')}</div></article>`
+const watchKey='ai-roadmap-watched-v1';
+let watched=new Set();
+try{watched=new Set(JSON.parse(localStorage.getItem(watchKey)||'[]'))}catch{warn()}
+function watchLabel(id){return watched.has(id)?'✓ Просмотрено':'Отметить просмотренным'}
+let refreshVideos;
+app.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-video]');
+ if(!button)return;
+ const id=button.dataset.video;
+ if(watched.has(id))watched.delete(id);else watched.add(id);
+ try{localStorage.setItem(watchKey,JSON.stringify([...watched]))}catch{warn()}
+ button.textContent=watchLabel(id);
+ button.setAttribute('aria-pressed',String(watched.has(id)));
+ if(refreshVideos)refreshVideos()
+});
+function resourceCards(refs){
+ const seen=new Set();
+ return refs.filter(x=>{
+  if(!x.video||seen.has(x.video))return false;
+  seen.add(x.video);return true
+ }).map(x=>{
+  const id=x.video,v=videos[id],url='https://www.youtube.com/watch?v='+id;
+  const start=x.label.split(', с ')[1];
+  const links=v.chapters.map(([t,title])=>{
+   const seconds=t.split(':').reduce((n,k)=>60*n+Number(k),0);
+   return `<a href="${url}&amp;t=${seconds}s" ${ext}><time>${t}</time> ${esc(title)}</a>`
+  }).join('');
+  return `<article class="media">
+  <a href="${esc(x.url)}" ${ext} aria-label="${esc(x.title)}"><div class="cover"><span>${esc(v.skill)}</span><img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://i.ytimg.com/vi/${id}/mqdefault.jpg"><i>▶ ${v.duration}</i></div></a>
+  <div class="caption">
+  <small>${esc(x.label.split(', с ')[0])}</small>
+  <h3><a href="${esc(x.url)}" ${ext}>${esc(x.title)}</a></h3>
+  <small class="topic">${v.level} · ${esc(v.skill)}</small>
+  <p>${esc(v.description)}</p>
+  ${start?`<a class="fragment" href="${esc(x.url)}" ${ext}>Смотреть с ${start} ↗</a>`:''}
+  <details><summary>${links?'Главы и практика':'Практика'}</summary>
+  <small>${v.roles.map(k=>roles[k].name).join(' · ')}</small>
+  ${links?`<div class="chapters"><a href="${url}" ${ext}><time>00:00</time>С начала</a>${links}</div>`:''}
+  <p><strong>После просмотра</strong><br>${esc(v.practice)}</p></details>
+  </div>
+  <button class="watch" data-video="${id}" aria-pressed="${watched.has(id)}">${watchLabel(id)}</button>
+  </article>`
  }).join('')
 }
 app.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
@@ -233,14 +283,39 @@ function home(){
  <section><div class="row"><h2>Фрагменты выступлений</h2><a href="#library">Все материалы →</a></div><div class="grid">${resourceCards(['intro','ui','spec'].map(k=>sources[k]))}</div></section>`
 }
 function library(filter){
- app.innerHTML=back+'<h1>Видео и статьи</h1><div class="controls"><input type="search" placeholder="Поиск по теме или автору" aria-label="Поиск материалов"><select aria-label="Роль"><option value="">Все роли</option>'+Object.entries(roles).map(([id,r])=>`<option value="${id}">${r.name}</option>`).join('')+'</select></div><div id="results"></div>';
+ const levels=[...new Set(Object.values(videos).map(v=>v.level))];
+ app.innerHTML=back+`<h1>Видео и статьи</h1>
+ <p>Откройте запись или выберите главу. Под каждым видео есть задание для практики.</p>
+ <div class="controls filters">
+ <input type="search" placeholder="Тема, автор или навык" aria-label="Поиск материалов">
+ <select aria-label="Роль"><option value="">Все роли</option>${Object.entries(roles).map(([id,r])=>`<option value="${id}">${r.name}</option>`).join('')}</select>
+ <select id="level" aria-label="Уровень видео"><option value="">Все уровни</option>${levels.map(l=>`<option>${l}</option>`).join('')}</select>
+ <select id="viewed" aria-label="Статус просмотра"><option value="">Все материалы</option><option value="new">Не просмотрено</option><option value="seen">Просмотрено</option></select>
+ </div>
+ <div class="row summary"><span id="matches" aria-live="polite"></span><button id="resetFilters">Сбросить фильтры</button></div>
+ <div id="results"></div>`;
  const [q,role]=app.querySelectorAll('input,select');
+ const level=document.getElementById('level'),viewed=document.getElementById('viewed');
  if(Object.hasOwn(roles,filter))role.value=filter;
  function update(){
-  const list=Object.entries(sources).filter(([k,x])=>(!role.value||roles[role.value].refs.includes(k))&&(x.label+' '+x.title).toLowerCase().includes(q.value.toLowerCase().trim())).map(([,x])=>x);
-  document.getElementById('results').innerHTML=shelf(list)||'Ничего не нашлось. Уберите фильтр по роли или сократите запрос.'
+  const query=q.value.trim().toLowerCase();
+  const list=Object.entries(sources).filter(([k,x])=>{
+   if(role.value&&!roles[role.value].refs.includes(k))return false;
+   const v=videos[x.video];
+   if(level.value&&v?.level!==level.value)return false;
+   if(viewed.value&&(!v||watched.has(x.video)!==(viewed.value==='seen')))return false;
+   return [x.label,x.title,v?.skill,v?.description,v?.chapters.flat().join(' ')].join(' ').toLowerCase().includes(query)
+  }).map(([,x])=>x);
+  const ids=new Set(list.map(x=>x.video).filter(Boolean));
+  const articles=list.filter(x=>!x.video).length;
+  document.getElementById('matches').textContent='Видео: '+ids.size+' · Для чтения: '+articles;
+  document.getElementById('results').innerHTML=shelf(list)||'Ничего не нашлось. Сбросьте фильтры или сократите запрос.'
  }
- q.oninput=role.onchange=update;update()
+ document.getElementById('resetFilters').onclick=()=>{
+  q.value=role.value=level.value=viewed.value='';update();q.focus()
+ };
+ refreshVideos=()=>{if(viewed.value){update();viewed.focus()}};
+ q.oninput=role.onchange=level.onchange=viewed.onchange=update;update()
 }
 function start(){
  app.innerHTML=back+`<h1>Первая задача с агентом</h1><div class="box" style="margin-top:24px"><h2>Если у вас только чат</h2><p>Начните с <a href="#qa/matrix">поиска заказов</a>. Запишите ожидаемые номера, проверьте их на стенде. Скопируйте запрос кнопкой под заданием и вставьте в новый чат. В запрос уже включены учебные данные.</p>
@@ -318,6 +393,7 @@ function lesson(id,key){
  }
 }
 function draw(){
+ refreshVideos=null;
  const [id,key]=location.hash.slice(1).split('/');
  document.title='ИИ-агенты в работе · AI Roadmap';
  if(Object.hasOwn(roles,id))lesson(id,key);
