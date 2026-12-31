@@ -27,7 +27,7 @@
 python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 ~~~
 
-Откройте http://127.0.0.1:8000/ в браузере. У сайта нет внешних зависимостей. Прогресс хранится локально. Для GitHub Pages выберите Settings → Pages → Deploy from a branch → main → /docs. Ссылки на маршруты имеют вид #qa, #dev/review и #library.
+Откройте http://127.0.0.1:8000/ в браузере. У сайта нет внешних зависимостей. Прогресс хранится локально. GitHub Pages поддерживает оба варианта публикации из main. Для этого проекта выбран корень, а /docs содержит ту же страницу. Ссылки на маршруты имеют вид #qa, #dev/review и #library.
 
 ## Проверка
 
@@ -35,7 +35,7 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory docs
 python3 build.py
 python3 -m unittest discover -s lab -v
 node check.cjs
-git diff --exit-code -- docs tracks
+git diff --exit-code -- docs tracks index.html
 ~~~
 
 Стартовые тесты намеренно неполные. Проверка Node.js выполняет логику сайта с имитацией DOM. Сборка не требует Node.js.

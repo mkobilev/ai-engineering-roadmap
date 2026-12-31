@@ -33,3 +33,5 @@ data = dict(roles=roles, lessons=lessons, sources=sources,
             tests=(root/'lab/test_export.py').read_text(encoding='utf8'))
 html = (root/'template.html').read_text(encoding='utf8')
 (root/'docs/index.html').write_text(html.replace('/*DATA*/',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c')),encoding='utf8')
+# GitHub Pages supports both the repository root and /docs.
+(root/'index.html').write_bytes((root/'docs/index.html').read_bytes())
