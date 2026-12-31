@@ -1,58 +1,227 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ИИ-агенты в работе · Инженерный практикум</title>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИИ-агенты в работе</title>
+<meta name="description" content="Практикум для разработчиков, тестировщиков, аналитиков, DevOps и тимлидов. Примеры, видео и задания с разбором.">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f7f2;color:#182a2a;font:16px/1.53 Arial,sans-serif}
-header,main,footer{width:min(1120px,92%);margin:auto}header,nav,.row,summary{display:flex;align-items:center;gap:14px}header,.row{justify-content:space-between}header{padding:21px 0;border-bottom:1px solid #cdd6cd;flex-wrap:wrap}
-a{color:#006858;text-underline-offset:4px}header a,nav a,.roles a{text-decoration:none}nav{flex-wrap:wrap}nav a{font-size:15px}header b{font-size:19px;letter-spacing:-.7px}b i{background:#12483e;color:#cefc72;padding:7px;border-radius:8px;font: bold 16px monospace;margin-right:8px}
-.hero{padding:42px 0 32px;position:relative}h1{font-size:clamp(36px,5vw,68px);letter-spacing:-.055em;line-height:1.04;margin:15px 0}p{margin:10px 0 18px}.hero p{max-width:640px;color:#516460;font-size:18px}
-small,.tag{font: bold 12px/1.5 monospace;letter-spacing:.06em;text-transform:uppercase;color:#44695f}.grid{display:grid;grid-template-columns:265px 1fr;gap:40px}.roles a{display:block;color:#26433c;padding:12px 15px;border-radius:9px;margin:3px 0}.roles a.active,.btn{background:#143f37;color:white}.roles a.active:after{content:'→';float:right;color:#cfff6d}
-.roles a:hover:not(.active),button:hover:not(.btn){background:#e1eadf}h2{font-size:26px;letter-spacing:-.035em;margin:0}section,aside{min-width:0}
-progress{width:100%;height:8px;display:block;margin:10px 0 22px;accent-color:#05856c}details,.box{background:white;border:1px solid #dae1d9;border-radius:15px;margin-bottom:12px}summary{cursor:pointer;list-style:none;padding:19px;font-weight:bold;font-size:18px;line-height:1.25}summary::-webkit-details-marker{display:none}summary:after{content:'+';font-size:22px}details[open]>summary:after{content:'−'}summary small{margin-left:auto;white-space:nowrap}em{font: bold 14px monospace;padding:10px;background:#edf2eb;border-radius:50%;font-style:normal}details[open] em,.done em{background:#cefa83}
-.inner{padding:0 24px 23px}.box{padding:21px}blockquote,pre{background:#edf4ef;margin:12px 0 19px;padding:17px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}pre{font:14px/1.6 monospace}button,input{font:inherit;border:1px solid #bfd0c5;border-radius:9px;background:white;padding:9px 14px;color:#18453c}button{cursor:pointer;font-size:14px}input{width:100%;margin-bottom:20px}.link{display:block;margin:10px 0}.link small{display:block}.btn{margin-top:16px}.row{flex-wrap:wrap}footer{margin-top:42px;border-top:1px solid #cdd6cd;padding:20px 0 44px;color:#516460;font-size:14px}svg{position:absolute;right:3%;top:24px;width:220px}
-@media(max-width:930px){svg{display:none}.grid{grid-template-columns:1fr;gap:22px}.roles{display:flex;flex-wrap:wrap;gap:6px}.roles a{font-size:14px;padding:7px 9px;margin:0;border:1px solid #d6dfd6}.roles a.active:after{display:none}.hero{padding:25px 0 10px}.hero p{font-size:16px}summary{font-size:16px;padding:13px;gap:8px}.inner{padding:0 15px 16px}summary small{font-size:10px}h2{font-size:22px}nav{gap:12px}}
-</style>
-<header><a href="#dev"><b><i>&gt;_</i> AI Roadmap</b></a><nav><a href="#dev">Маршруты</a><a href="#lab">Практикум</a><a href="#library">Материалы</a></nav></header>
-<main id="app"></main><footer id="note">Прогресс хранится только в этом браузере. Время указано для практики без просмотра видео.</footer>
+*{box-sizing:border-box}
+:root{--ink:#172637;--blue:#174dc9;--gray:#526275;--line:#dbe1e9;--paper:#f6f7fa;--green:#00694e}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.53 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:white;border-bottom:1px solid var(--line)}
+nav,main,footer{width:min(1120px,91%);margin:auto}
+nav,.row,.meta,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav{min-height:74px;gap:24px;padding:14px 0;font-size:15px;font-weight:600}
+nav a,.card,.media,.chapter{text-decoration:none;color:inherit}
+nav a:hover,a.active,.card:hover h2,.media:hover b{color:var(--blue)}
+.brand{margin-right:auto;display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.7px}
+.brand svg{width:34px;height:34px}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(35px,4.6vw,62px);line-height:1.04;letter-spacing:-.055em;max-width:920px;text-wrap:balance}
+h2{font-size:24px;line-height:1.17;letter-spacing:-.035em;text-wrap:balance}
+h3{font-size:18px;line-height:1.28;letter-spacing:-.015em}
+p{margin-top:10px}
+.hero{margin:48px 0 32px}
+.hero p{font-size:19px;color:var(--gray);max-width:750px;margin-top:16px}
+.row{justify-content:space-between}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card,.box,.media,aside{background:white;border:1px solid var(--line);border-radius:16px;min-width:0}
+.card{padding:23px;display:flex;flex-direction:column;transition:box-shadow .16s,border-color .16s}
+.card:hover,.media:hover{border-color:#9bafd2;box-shadow:0 6px 16px #1839650a}
+.card h2{margin:24px 0 0}.card p{color:var(--gray);font-size:15px;margin-bottom:24px}
+.card .row:last-child{margin-top:auto;border-top:1px solid #e8ecf1;padding-top:15px}
+.icon{padding:10px;border-radius:12px;width:50px;height:50px}
+.role{display:flex;gap:13px;align-items:center;font-size:16px;font-weight:600;letter-spacing:-.25px}
+.meta,small{font-size:14px;color:var(--gray)}
+.card .go{color:var(--blue);font-weight:bold;font-size:19px}
+section{margin-top:42px}
+section>.row{margin-bottom:20px}
+.media{overflow:hidden;display:block}
+.cover{background:#20334f;color:white;aspect-ratio:16/9;position:relative;display:grid;place-items:center}
+.cover img{position:absolute;height:100%;width:100%;object-fit:cover}
+.cover i{position:absolute;left:14px;bottom:12px;font-style:normal;font-size:13px;background:#111b;color:white;padding:5px 11px;border-radius:7px}
+.caption{padding:16px}.caption b{display:block;line-height:1.35;margin-top:6px}
+.caption a{display:block;margin-top:8px}.caption small{display:block}
+button,select,input{font:inherit;color:inherit;background:white;border:1px solid #cbd4df;border-radius:10px;padding:10px 14px;min-width:0}
+button,select,summary{cursor:pointer}
+button:hover{border-color:var(--blue);color:var(--blue)}
+button:disabled{opacity:.55;cursor:default}
+.primary{background:var(--blue);color:white;border-color:var(--blue);font-weight:600}
+.primary:hover{background:#133d9d;color:white}
+.controls{margin:18px 0}.controls input{flex:1}
+.read{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.read small{display:block}
+.back{display:inline-block;margin:26px 0 18px;font-size:15px}
+.layout{display:grid;grid-template-columns:284px minmax(0,1fr);gap:24px;align-items:start;margin-top:28px}
+aside{padding:18px;position:sticky;top:15px}
+.chapter{display:flex;gap:10px;align-items:baseline;padding:12px 10px;border-radius:10px;margin:4px 0;font-size:15px;line-height:1.35}
+.chapter.active{background:#eaf1ff;font-weight:600}.chapter:hover{background:var(--paper)}
+.chapter span{font:14px monospace}
+progress{width:100%;accent-color:var(--blue);height:8px;margin:14px 0}
+.box{padding:clamp(16px,3vw,32px);overflow-wrap:anywhere}
+.box h2{margin-top:8px;font-size:29px}
+.box h3{margin-top:24px}
+details{margin-top:18px}
+summary{font-weight:600;color:var(--blue)}
+pre,.prompt,.info{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f4fb;padding:17px;border-radius:12px;margin:14px 0}
+pre{font:14px/1.55 ui-monospace,monospace}
+.prompt{background:#eef3ff}.info{background:#fff7e2}
+.quiz{margin-top:26px;border-top:1px solid var(--line)}
+.option{display:block;width:100%;text-align:left;margin:9px 0;font-size:15px}
+.correct{background:#e3f7ec;border-color:#339879}.wrong{background:#fff1df;border-color:#ce833c}
+.result{border-left:3px solid var(--blue);padding-left:14px;margin:17px 0}
+.lab{margin-top:18px;background:#f5f8fc;padding:15px;border-radius:12px}
+.lab h3{margin:0}.lab .controls{gap:7px}.lab input,.lab select{max-width:100%;width:145px}.lab button{font-size:14px}
+.order{border-top:1px solid var(--line);padding:10px 0}
+footer{padding:22px 0 40px;margin-top:60px;border-top:1px solid var(--line);font-size:14px;color:var(--gray)}
+:focus-visible{outline:3px solid #ef9512;outline-offset:3px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.layout{grid-template-columns:1fr}aside{position:static}.chapter{padding:7px 8px}nav{gap:14px}}
+@media(max-width:670px){.grid{grid-template-columns:1fr}.brand{width:100%}nav{font-size:14px;gap:10px 18px}.hero{margin:28px 0 20px}.hero p{font-size:17px}.card{padding:18px}.card h2{margin-top:15px}.card p{margin-bottom:16px}.controls>*{width:100%}.controls input{flex:auto}.lab input,.lab select{width:100%}.box h2{font-size:24px}section{margin-top:30px}}
+</style></head>
+<body>
+<header><nav><a href="#home" class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#174dc9"/><path d="M10 26V10m0 12c12 0 15-3 15-12" stroke="white" fill="none" stroke-width="2.5"/><g fill="white"><circle cx="10" cy="10" r="3.5"/><circle cx="10" cy="26" r="3.5"/></g><circle cx="25" cy="10" r="4" fill="#cbfb8a"/></svg>AI Roadmap</a>
+<a href="#home">Маршруты</a><a href="#library">Видео и статьи</a><a href="#start">Как начать</a><a href="https://github.com/mkobilev/ai-engineering-roadmap">GitHub ↗</a></nav></header>
+<main id="app"></main><footer id="footer">Прогресс сохраняется в этом браузере. Время указано для практики, без просмотра видео.</footer>
 <script>
-const {roles,lessons,sources,lab,code,tests}=/*DATA*/;
-const app=document.querySelector('main'), nameKey='ai-roadmap-v1';
-let done=new Set();
-function warn(){document.querySelector('footer').textContent='Хранилище недоступно. Отметки сохраняются до закрытия страницы.'}
-try{done=new Set(JSON.parse(localStorage.getItem(nameKey)||'[]'))}catch{warn()}
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const link=([kind,title,url])=>`<a class="link" target="_blank" rel="noopener noreferrer" href="${url}"><small>${kind}</small>${title} ↗</a>`;
-function draw(){
-let [role,step]=location.hash.slice(1).split('/');
-if(role==='library'){
-app.innerHTML='<div class="hero"><small>Библиотека / RU</small><h1>Материалы</h1></div><input type="search" aria-label="Поиск" placeholder="Поиск по теме, автору или формату"><section></section>';
-let input=app.querySelector('input');
-input.oninput=()=>app.querySelector('section').innerHTML=Object.values(sources).filter(x=>x.join(' ').toLowerCase().includes(input.value.toLowerCase())).map(x=>'<div class="box">'+link(x)+'</div>').join('')||'Совпадений нет';
-input.oninput();return}
-if(role==='lab'){
-app.innerHTML='<div class="hero"><small>Учебный проект / Python</small><h1>Экспорт событий</h1><p>Создайте папку lab и сохраните в ней два файла ниже. Для работы без Python используйте журнал.</p></div>'+
-[["export.py",code],["test_export.py",tests]].map(([f,c])=>`<details><summary>${f}</summary><div class="inner"><button class="copy">Копировать код</button><pre>${esc(c)}</pre></div></details>`).join('')+
-'<div class="box">'+lab.split('\n').slice(1).map(l=>l.startsWith('<')?l:l.startsWith('## ')?'<h2>'+esc(l.slice(3))+'</h2>':l.startsWith('~~~')?'':l?'<p>'+esc(l)+'</p>':'').join('')+'</div>';return}
-if(!Object.hasOwn(roles,role))role='dev';
-const list=lessons.filter(x=>['base',role].includes(x.role));
-let next=list.find(x=>x.key===step)||list.find(x=>!done.has(x.key));
-let count=list.filter(x=>done.has(x.key)).length;
-app.innerHTML=`<div class="hero"><small>Инженерный практикум &nbsp; / &nbsp; 06 ролей</small><h1>ИИ-агенты в работе</h1><p>Выберите роль и пройдите пять шагов на одном примере. Начните с <a href="#lab">учебного проекта</a> и сверяйте ответы агента с результатами проверок.</p>
-<svg viewBox="0 0 220 165" aria-hidden="true"><g fill="none" stroke="#16483e" stroke-width="3"><path d="M25 35H160a25 25 0 0 1 0 50H60a25 25 0 0 0 0 50H192"/><circle fill="#ccfa73" cx="25" cy="35" r="13"/><circle fill="white" cx="110" cy="85" r="12"/><rect x="174" y="117" width="36" height="36" rx="8" fill="#16483e"/><path stroke="#ccfa73" d="M182 135l7 7 13-15"/></g></svg></div>
-<div class="grid"><aside><div class="roles">${Object.entries(roles).map(([id,title])=>`<a href="#${id}" class="${role===id?'active':''}">${title}</a>`).join('')}</div></aside>
-<section><div class="row"><h2>${roles[role]}</h2><small>${count} / 5 · ${list.reduce((a,x)=>a+x.time,0)} мин</small></div><progress aria-label="Пройдено" max="5" value="${count}"></progress>
-${count===5?'<p>Маршрут пройден. Сравните результат с другим участником и обменяйтесь примерами ошибок.</p>':''}
-${list.map((x,i)=>`<details id="u-${x.key}" ${x===next?'open':''} class="${done.has(x.key)?'done':''}"><summary><em>${done.has(x.key)?'✓':'0'+(i+1)}</em>${x.title}<small>${x.time} мин</small></summary><div class="inner"><small>${i<2?'Общая основа':'Практика по роли'}</small><p>${esc(x.theory)}</p><div class="row"><small>Задание агенту</small><button class="copy">Копировать</button></div><blockquote>${esc(x.prompt)}</blockquote><small>Самопроверка</small><p>${esc(x.check)}</p>${x.refs.map(r=>link(sources[r])).join('')}<div class="row"><button class="btn" data-key="${x.key}">${done.has(x.key)?'Снять отметку':'Отметить пройденным'}</button><a href="#${role}/${x.key}">Ссылка на шаг</a></div></div></details>`).join('')}</section></div>`;
-if(step&&next)document.getElementById('u-'+next.key).scrollIntoView()
-}
-app.onclick=async e=>{
-let b=e.target;if(b.classList.contains('copy')){
-let el=b.closest('.inner').querySelector('blockquote,pre');
-try{await navigator.clipboard.writeText(el.textContent);b.textContent='Скопировано'}catch{getSelection().selectAllChildren(el);b.textContent='Текст выделен'} }
-let k=b.dataset.key;if(!k)return;
-done.has(k)?done.delete(k):done.add(k);
-try{localStorage.setItem(nameKey,JSON.stringify([...done]))}catch{warn()}
-if(location.hash.includes('/'))history.replaceState(null,'',location.hash.split('/')[0]);
-draw();(app.querySelector('details[open]')||app.querySelector('section')).scrollIntoView({block:'start'})
+const {roles,sources,files}=/*DATA*/;
+const app=document.querySelector('main');
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const palette={
+ dev:['#e4edff','#174dc9','M11 8 4 16l7 8M21 8l7 8-7 8M18 5l-4 22'],
+ qa:['#ffe9d9','#aa4313','M22 14a9 9 0 1 1-18 0 9 9 0 1 1 18 0M20 21l8 8M9 14l3 3 5-6'],
+ aqa:['#e2f5ee','#006c54','M4 5h24v22H4zM4 11h24M9 18l5 4 9-7'],
+ analyst:['#ede7ff','#7141ae','M4 4h9v8H4zM19 20h9v8h-9zM8 12v12h11M16 21l3 3-3 3M19 6h9M19 11h7'],
+ ops:['#dff4fa','#006789','M2 17h6l4-12 6 22 4-16 3 6h5'],
+ lead:['#ffefbf','#8e5a02','M4 26h24M7 21v-6h3v6zM15 21V5h3v16zM23 21V10h3v11z']
 };
-window.onhashchange=()=>{scrollTo(0,0);draw()};draw();
-</script></html>
+function icon(id){
+ const [bg,ink,d]=palette[id];
+ return `<svg class="icon" aria-hidden="true" style="background:${bg}" viewBox="0 0 32 32"><path d="${d}" stroke="${ink}" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"/></svg>`
+}
+const storeKey='ai-roadmap-v2';
+let done=new Set();
+function warn(){document.querySelector('footer').textContent='Хранилище браузера недоступно. После перезагрузки отметки исчезнут.'}
+try{done=new Set(JSON.parse(localStorage.getItem(storeKey)||'[]'))}catch{warn()}
+const count=id=>roles[id].steps.filter(s=>done.has(id+'/'+s.key)).length;
+const target=id=>id+'/'+(roles[id].steps.find(s=>!done.has(id+'/'+s.key))||roles[id].steps[0]).key;
+const ext='target="_blank" rel="noopener noreferrer"';
+function resourceCards(refs,limit=99){
+ const groups=new Map();
+ for(const x of refs)if(x.video){
+  if(!groups.has(x.video))groups.set(x.video,[]);
+  groups.get(x.video).push(x)
+ }
+ return [...groups.values()].slice(0,limit).map(items=>{
+  const x=items[0],time=x.label.match(/с ([\d:]+)/);
+  return `<article class="media"><a href="${esc(x.url)}" ${ext} aria-label="${esc(x.title)}"><div class="cover">YouTube<img loading="lazy" referrerpolicy="no-referrer" alt="" src="https://i.ytimg.com/vi/${x.video}/mqdefault.jpg"><i>▶ ${time?'с '+time[1]:'YouTube'}</i></div></a>
+  <div class="caption"><small>${esc(x.label.split(', с ')[0])}</small>${items.map(v=>`<a href="${esc(v.url)}" ${ext}>${items.length>1?v.label.split('с ').at(-1)+' · ':''}${esc(v.title)}</a>`).join('')}</div></article>`
+ }).join('')
+}
+app.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.remove()},true);
+function shelf(refs){
+ const videos=resourceCards(refs),reading=refs.filter(v=>!v.video);
+ return (videos?`<div class="grid">${videos}</div>`:'')+(reading.length?'<h2 style="margin-top:26px">Почитать</h2>'+reading.map(v=>`<a class="read" href="${esc(v.url)}" ${ext}><span><small>${esc(v.label)}</small>${esc(v.title)}</span>↗</a>`).join(''):'')
+}
+const back='<a class="back" href="#home">← Все маршруты</a>';
+function home(){
+ app.innerHTML=`<div class="hero"><h1>ИИ-агенты в работе</h1><p>Выберите задачу, с которой сталкиваетесь на работе. Попробуйте решить её с агентом и проверьте, где он мог ошибиться.</p></div>
+ <div class="grid">${Object.entries(roles).map(([id,r])=>`<a class="card" href="#${target(id)}"><div class="role">${icon(id)}${r.name}</div><h2>${r.title}</h2><p>${r.lead}</p><div class="row"><small>${count(id)?'Пройдено '+count(id)+' из '+r.steps.length:r.steps.length+' шага'} · ${r.time} мин</small><span class="go">→</span></div></a>`).join('')}</div>
+ <section><div class="row"><h2>Фрагменты выступлений</h2><a href="#library">Все материалы →</a></div><div class="grid">${resourceCards(['intro','ui','spec'].map(k=>sources[k]))}</div></section>`
+}
+function library(filter){
+ app.innerHTML=back+'<h1>Видео и статьи</h1><div class="controls"><input type="search" placeholder="Поиск по теме или автору" aria-label="Поиск материалов"><select aria-label="Роль"><option value="">Все роли</option>'+Object.entries(roles).map(([id,r])=>`<option value="${id}">${r.name}</option>`).join('')+'</select></div><div id="results"></div>';
+ const [q,role]=app.querySelectorAll('input,select');
+ if(Object.hasOwn(roles,filter))role.value=filter;
+ function update(){
+  const list=Object.entries(sources).filter(([k,x])=>(!role.value||roles[role.value].refs.includes(k))&&(x.label+' '+x.title).toLowerCase().includes(q.value.toLowerCase().trim())).map(([,x])=>x);
+  document.getElementById('results').innerHTML=shelf(list)||'Ничего не нашлось. Уберите фильтр по роли или сократите запрос.'
+ }
+ q.oninput=role.onchange=update;update()
+}
+function start(){
+ app.innerHTML=back+`<h1>Первая задача с агентом</h1><div class="box" style="margin-top:24px"><h2>Если у вас только чат</h2><p>Начните с <a href="#qa/matrix">поиска заказов</a>. Запишите ожидаемые номера, проверьте их на стенде. Скопируйте запрос кнопкой под заданием и вставьте в новый чат. В запрос уже включены учебные данные.</p>
+ <h3>Если работаете в OpenCode</h3><p>Создайте отдельную папку, скачайте файлы со страницы <a href="#dev">разработчика</a> или <a href="#aqa">автоматизатора</a>. Откройте её в OpenCode. Выберите Plan для чтения и обсуждения, затем Build для согласованной правки. Проверьте разрешения запуска команд и записи файлов до начала работы.</p>
+ <h3>Что проверить самому</h3><p>Попросите показать команду и фактический вывод. Повторите запуск и сравните результаты. Если агент не запускал тесты, его прогноз ещё предстоит проверить.</p>
+ <p>Работайте на учебных данных. Не вставляйте в чат пароли, закрытый код или журналы с персональными данными. Сайт не подключается к вашей модели. Обложки видео загружаются с YouTube.</p></div>
+ <section>${shelf(['intro','plan','rules','best'].map(k=>sources[k]))}</section>`
+}
+const orders=[['A17','Чай','Оплачен'],['A18','Кофе','Отменён'],['A19','Чай','Отменён']];
+const matches=(q,state)=>orders.filter(([,name,status])=>name.toLowerCase().includes(q.toLowerCase())&&(!state||status===state));
+function demo(){
+ const el=document.querySelector('.lab');
+ el.innerHTML='<div class="row"><h3>Заказы</h3><button id="restart">Начать заново</button></div><small>Учебная сборка 42 · в фильтрах есть ошибка</small><div class="controls"><input type="search" aria-label="Товар" placeholder="Товар"><select aria-label="Статус"><option value="">Все</option><option>Оплачен</option><option>Отменён</option></select><button id="clear">Сбросить</button></div><div aria-live="polite"></div>';
+ const [input,state]=el.querySelectorAll('input,select');
+ let query='';
+ function render(){
+  el.querySelector('[aria-live]').innerHTML=matches(query,state.value).map(row=>'<div class="order">'+row.join(' · ')+'</div>').join('')||'Ничего не найдено'
+ }
+ input.oninput=()=>{query=input.value;render()};
+ state.onchange=render;
+ // Учебный дефект: при сбросе прежний запрос остаётся в модели фильтра.
+ el.querySelector('#clear').onclick=()=>{input.value=state.value='';render()};
+ el.querySelector('#restart').onclick=demo;
+ render()
+}
+function fullPrompt(r,s){
+ return [r.data,s.extra,s.prompt,'Используй только данные из задания. Если команда не выполнялась, назови результат прогнозом.'].filter(Boolean).join('\n\n')
+}
+function lesson(id,key){
+ const r=roles[id],s=r.steps.find(x=>x.key===key)||r.steps.find(x=>!done.has(id+'/'+x.key))||r.steps[0];
+ const n=r.steps.indexOf(s),path=id+'/'+s.key;
+ document.title=r.name+' · '+s.title+' | AI Roadmap';
+ const next=r.steps[n+1];
+ app.innerHTML=back+`<h1>${r.title}</h1><p>${r.outcome}</p><div class="layout"><aside>
+ <div class="role">${icon(id)}${r.name}</div><progress max="${r.steps.length}" value="${count(id)}" aria-label="Прогресс"></progress><small id="score">Пройдено ${count(id)} из ${r.steps.length} · ${r.time} мин</small>
+ ${r.steps.map((v,i)=>`<a href="#${id}/${v.key}" class="chapter ${s===v?'active':''}"><span>${done.has(id+'/'+v.key)?'✓':'0'+(i+1)}</span>${v.title}</a>`).join('')}
+ <a class="chapter" href="#library/${id}">Видео и статьи ↗</a></aside>
+ <div class="box"><small>Шаг ${n+1} из ${r.steps.length} · ${s.minutes} мин</small><h2>${s.title}</h2><p>${s.action}</p>
+ ${n===0?'<p><small>'+r.tools+' <a href="#start">Как начать</a></small></p>':''}
+ <details ${n===0&&!r.files?'open':''}><summary>Условия задачи и данные</summary><pre>${esc(r.data)}</pre></details>
+ ${r.files?`<div class="controls">${r.files.map(f=>`<a download="${f}" href="data:text/plain;charset=utf-8,${encodeURIComponent(files[f])}">↓ ${f}</a>`).join('')}</div>`:''}
+ ${s.extra?'<div class="info">'+esc(s.extra)+'</div>':''}
+ ${id==='qa'?'<div class="lab"></div>':''}
+ <h3>Что спросить у агента</h3><div class="prompt">${esc(s.prompt)}</div>
+ <button class="primary" id="copy">Скопировать с данными</button>
+ <details id="manual"><summary>Полный текст запроса</summary><pre>${esc(fullPrompt(r,s))}</pre></details>
+ <div class="quiz"><h3>${s.question}</h3>
+ ${s.answers.map((a,i)=>`<button class="option" data-i="${i}">${esc(a)}</button>`).join('')}
+ <div id="feedback" aria-live="polite"></div></div>
+ <div class="row"><button id="finish" ${done.has(path)?'':'disabled'}>${done.has(path)?'Снять отметку':'Отметить пройденным'}</button>
+ <a href="${next?'#'+id+'/'+next.key:'#home'}">${next?'Дальше →':'Все маршруты →'}</a></div>
+ <small>Выберите ответ, чтобы открыть разбор. Отметьте шаг, когда закончите упражнение.</small>
+ ${!next?'<h3>Попробуйте на работе</h3><p>'+esc(r.transfer)+'</p>':''}</div></div>
+ <section><div class="row"><h2>По теме маршрута</h2><a href="#library">Все материалы →</a></div>${shelf(r.refs.map(k=>sources[k]))}</section>`;
+ if(id==='qa')demo();
+ const get=x=>document.getElementById(x);
+ get('copy').onclick=async e=>{
+  const btn=e.currentTarget;
+  try{await navigator.clipboard.writeText(fullPrompt(r,s));btn.textContent='Запрос скопирован'}
+  catch{get('manual').open=true;getSelection().selectAllChildren(get('manual').querySelector('pre'));btn.textContent='Скопируйте выделенный текст'}
+ };
+ const options=app.querySelectorAll('.option');
+ options.forEach((b,i)=>b.onclick=()=>{
+  options.forEach((el,j)=>el.className='option'+(j===s.right?' correct':j===i?' wrong':''));
+  get('feedback').innerHTML='<div class="result"><strong>'+(i===s.right?'Верно.':'Правильный ответ — '+esc(s.answers[s.right]))+'</strong><p>'+esc(s.review)+'</p></div>';
+  get('finish').disabled=false
+ });
+ get('finish').onclick=e=>{
+  done.has(path)?done.delete(path):done.add(path);
+  try{localStorage.setItem(storeKey,JSON.stringify([...done]))}catch{warn()}
+  e.currentTarget.textContent=done.has(path)?'Снять отметку':'Отметить пройденным';
+  app.querySelector('progress').value=count(id);
+  get('score').textContent='Пройдено '+count(id)+' из '+r.steps.length+' · '+r.time+' мин';
+  app.querySelector('.active span').textContent=done.has(path)?'✓':'0'+(n+1);
+ }
+}
+function draw(){
+ const [id,key]=location.hash.slice(1).split('/');
+ document.title='ИИ-агенты в работе · AI Roadmap';
+ if(Object.hasOwn(roles,id))lesson(id,key);
+ else if(id==='library')library(key);
+ else if(id==='start')start();
+ else if(id==='lab')lesson('dev','trace');
+ else home();
+ scrollTo(0,0)
+}
+window.onhashchange=draw;draw();
+</script></body></html>

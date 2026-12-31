@@ -1,29 +1,50 @@
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
-const script = fs.readFileSync('docs/index.html','utf8').split('<script>')[1].split('</script>')[0];
-let saved;
-const el = {scrollIntoView(){},querySelector(){return this},value:''};
-const ctx = {window:{},document:{querySelector:()=>el,getElementById:()=>el},
- location:{hash:'#dev'},localStorage:{getItem:()=>saved,setItem:(key,v)=>saved=v}};
+const html = fs.readFileSync('docs/index.html','utf8');
+assert.equal(html,fs.readFileSync('index.html','utf8'));
+const script = html.split('<script>')[1].split('</script>')[0];
+let saved, clipboard;
+const nodes = new Map();
+function node(k) {
+ if(!nodes.has(k)) nodes.set(k,{innerHTML:'',value:'',className:'',querySelector:node,
+   querySelectorAll:q=>q==='.option'?[node(0),node(1),node(2)]:[node('input'),node('select')],
+   addEventListener(){}});
+ return nodes.get(k);
+}
+const ctx = {window:{},document:{querySelector:node,getElementById:node},
+ location:{hash:''},scrollTo(){},navigator:{clipboard:{writeText:s=>clipboard=s}},
+ localStorage:{getItem:()=>saved,setItem:(key,v)=>saved=v}};
 vm.createContext(ctx);
 vm.runInContext(script,ctx);
-for (const role of ['dev','qa','aqa','analyst','ops','lead']){
- ctx.location.hash='#'+role;
- vm.runInContext('draw()',ctx);
- assert.equal(el.innerHTML.match(/<details/g).length,5);
+const run=s=>vm.runInContext(s,ctx);
+assert.equal(node('main').innerHTML.match(/class="card"/g).length,6);
+const starts=new Set();
+for (const [id,r] of Object.entries(run('roles'))){
+ starts.add(r.steps[0].title);
+ assert.equal(run("count('"+id+"')"),0);
+ for(const s of r.steps){
+  ctx.location.hash='#'+id+'/'+s.key; run('draw()');
+  assert(node('main').innerHTML.includes(s.title));
+  node('copy').onclick({currentTarget:node('copy')});
+  for(const part of [s.prompt,s.extra,r.data])assert(clipboard.includes(part));
+  node(s.right).onclick();
+  assert(node('feedback').innerHTML.includes('Верно.'));
+  node('finish').onclick({currentTarget:node('finish')});
+ }
+ assert.equal(run("count('"+id+"')"),r.steps.length);
 }
-(async()=>{
- await el.onclick({target:{classList:{contains:()=>false},dataset:{key:'scope'}}});
- assert.equal(saved,'["scope"]');
- ctx.location.hash='#dev/review';
- vm.runInContext('draw()',ctx);
- assert.match(el.innerHTML,/u-review" open/);
- assert.match(el.innerHTML,/1 \/ 5/);
- ctx.location.hash='#lab';
- vm.runInContext('draw()',ctx);
- assert.match(el.innerHTML,/def export/);
- ctx.location.hash='#library';
- vm.runInContext('draw()',ctx);
- el.value='Playwright'; el.oninput();
- assert.match(el.innerHTML,/Playwright MCP/);
- console.log('OK');
-})();
+assert.equal(starts.size,6);
+assert.equal(JSON.parse(saved).length,20);
+node('#restart').onclick();
+node('input').value='кофе'; node('input').oninput(); node('#clear').onclick();
+assert.equal(node('input').value,'');
+assert(!node('[aria-live]').innerHTML.includes('A17'));
+assert(node('[aria-live]').innerHTML.includes('A18'));
+for(const hash of ['#library','#home','#start','#lab','#dev/review','#qa/matrix','#library/lead']){
+ ctx.location.hash=hash; run('draw()');
+}
+node('select').value='';node('input').value='';node('input').oninput();
+const imgs=node('results').innerHTML.match(/https:\/\/i.ytimg.com\/vi\/[\w-]{11}\/mqdefault.jpg/g);
+assert.equal(new Set(imgs).size,7);
+node('input').value='Playwright';node('input').oninput();
+assert(node('results').innerHTML.includes('Playwright MCP'));
+console.log('OK: 6 routes, 20 exercises, QA demo, library, 7 covers');
