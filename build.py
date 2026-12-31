@@ -1,6 +1,7 @@
 """Generate Markdown tracks and the two self-contained Pages entry points."""
 import json
 import re
+from html import escape
 from pathlib import Path
 from urllib.parse import urlparse, parse_qs
 from course import roles
@@ -87,8 +88,30 @@ for slug, r in roles.items():
             v = videos[x['video']]
             text+=f"  - {v['duration']} · {v['level']} уровень · {v['skill']}\n  - Практика. {v['practice']}\n"
     write('tracks/'+slug+'.md',text)
+metadata = {
+    'title': 'ИИ-агенты в работе — практикум для IT-команд | AI Roadmap',
+    'description': 'Научитесь работать с ИИ-агентами и проверять их ответы. 20 заданий с разбором для разработчиков, QA, аналитиков, DevOps и тимлидов. Примеры промптов и видео.',
+    'public': public,
+    'image': public + 'social-preview.png',
+    'alt': 'AI Roadmap — ИИ-агенты в работе. 6 маршрутов и 20 заданий с разбором.',
+}
+schema = {
+    '@context': 'https://schema.org', '@type': 'Course',
+    'name': 'ИИ-агенты в работе', 'inLanguage': 'ru', 'isAccessibleForFree': True,
+    'url': public, 'image': metadata['image'], 'description': metadata['description'],
+    'provider': {'@type': 'Organization', 'name': 'AI Roadmap', 'url': public},
+}
+routes = '\n'.join(
+    f'<li><a href="https://github.com/mkobilev/ai-engineering-roadmap/blob/main/tracks/{slug}.md">'
+    f'{escape(r["name"])} — {escape(r["title"])}</a></li>' for slug, r in roles.items()
+)
+page = read('template.html')
+for key, value in metadata.items():
+    page = page.replace('{{' + key + '}}', escape(value))
+page = page.replace('{{routes}}', routes)
+page = page.replace('{{schema}}', json.dumps(schema, ensure_ascii=False).replace('<', r'\u003c'))
 data=dict(roles=roles,files=files,sources=sources,videos=videos)
-page=read('template.html').replace('/*DATA*/',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'))
+page=page.replace('/*DATA*/',json.dumps(data,ensure_ascii=False).replace('<',r'\u003c'))
 for dest in ('docs/index.html','index.html'):
     write(dest,page)
 write('README.md',read('readme.in').replace('<!--routes-->',index.rstrip()))
