@@ -1,6 +1,26 @@
 const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
 const html = fs.readFileSync('docs/index.html','utf8');
 assert.equal(html,fs.readFileSync('index.html','utf8'));
+const counters = [...html.matchAll(/<script type="text\/javascript">([\s\S]*?)<\/script>/g)];
+assert.equal(counters.length,1);
+assert.equal(html.split('https://mc.yandex.ru/watch/116597101').length,2);
+const analytics = {
+ location:{protocol:'https:',href:'https://example.org/#library'},
+ document:{scripts:[],referrer:'',createElement:()=>({}),
+  getElementsByTagName:()=>[{parentNode:{insertBefore:s=>analytics.document.scripts.push(s)}}]}
+};
+analytics.window=analytics;
+vm.runInNewContext(counters[0][1],analytics);
+assert.equal(analytics.document.scripts.length,1);
+assert.equal(analytics.document.scripts[0].src,'https://mc.yandex.ru/metrika/tag.js?id=116597101');
+assert.equal(analytics.document.scripts[0].async,1);
+assert.equal(analytics.ym.a.length,1);
+const [counterId,command,options]=analytics.ym.a[0];
+assert.equal(counterId,116597101);
+assert.equal(command,'init');
+assert.deepEqual({...options},{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',
+ referrer:'',url:analytics.location.href,accurateTrackBounce:true,trackLinks:true,trackHash:true});
+vm.runInNewContext(counters[0][1],{location:{protocol:'file:'}});
 const script = html.split('<script>')[1].split('</script>')[0];
 let clipboard;
 const storage=new Map(), listeners={};
